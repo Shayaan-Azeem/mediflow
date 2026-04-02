@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ConfirmDoseButton } from "@/components/confirm-dose-button";
+import { countUnreadNotifications } from "@/lib/notifications";
 
 function ChevronLeft({ className }: { className?: string }) {
   return (
@@ -143,6 +144,7 @@ function getDateKey(date: Date) {
 
 export default function TodayPage() {
   const [selectedDate, setSelectedDate] = useState(new Date(2026, 2, 19));
+  const unreadAlerts = countUnreadNotifications();
 
   const formattedDate = useMemo(
     () => dateFormatter.format(selectedDate),
@@ -196,6 +198,27 @@ export default function TodayPage() {
         <h1 className="mb-6 text-[34px] font-semibold leading-[1.08] tracking-[-0.01em] text-slate-900">
           Good morning, Daniel
         </h1>
+
+        <section className="mb-5 rounded-2xl border border-amber-200/80 bg-amber-50/75 p-3.5 shadow-[var(--card-shadow)] backdrop-blur-sm">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <p className="text-[13px] font-semibold text-amber-800">
+                Reminder center
+              </p>
+              <p className="mt-1 text-sm text-amber-700">
+                {unreadAlerts > 0
+                  ? `${unreadAlerts} alerts need attention. Open Alerts for full reminder history.`
+                  : "All alerts are reviewed. Your reminder history is available in Alerts."}
+              </p>
+            </div>
+            <Link
+              href="/notifications"
+              className="shrink-0 rounded-full border border-amber-300 bg-white/80 px-3 py-1.5 text-xs font-semibold text-amber-800 transition hover:bg-white"
+            >
+              View alerts
+            </Link>
+          </div>
+        </section>
 
         <section className="mb-5 rounded-2xl border border-[var(--hairline)] bg-[var(--surface)] p-3.5 shadow-[var(--card-shadow)] backdrop-blur-sm">
           <div className="mb-2 flex items-center justify-between">
